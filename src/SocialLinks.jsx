@@ -36,7 +36,7 @@ export default function SocialLinks() {
   ];
 
   return (
-    <div className="flex gap-6 justify-center mt-6">
+    <div className="flex flex-wrap gap-x-6 gap-y-4 justify-center mt-6 px-4">
       {socials.map((social) => (
         <a
           key={social.name}
