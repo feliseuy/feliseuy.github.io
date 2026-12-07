@@ -43,7 +43,7 @@ export default function SocialLinks() {
           href={social.url}
           target="_blank"
           rel="noopener noreferrer"
-          className={`text-3xl text-pink-300 transition-transform duration-300 ${social.color} hover:scale-125 hover:animate-wiggle`}
+          className={`flex flex-col items-center text-3xl text-pink-300 transition-transform duration-300 ${social.color} hover:scale-125 hover:animate-wiggle`}
         >
           {social.icon}
           <span className="text-sm mt-1 text-gray-500">
