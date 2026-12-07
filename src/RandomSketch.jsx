@@ -71,6 +71,15 @@ export default function RandomSketch() {
   return (
     <figure className="mt-10 mx-auto max-w-xs sm:max-w-sm">
       <h2 className="mb-4">A random sketch ✏️</h2>
+      {posts.length > 1 && (
+        <button
+          type="button"
+          onClick={() => pickAnother()}
+          className="mb-4 rounded-full! bg-pink-200! hover:bg-pink-300! text-gray-800 font-semibold! px-5! py-2! shadow transition-colors"
+        >
+          🎲 Show me another sketch
+        </button>
+      )}
       <a
         href={post.permalink || PROFILE_URL}
         target="_blank"
@@ -96,15 +105,6 @@ export default function RandomSketch() {
           @felisasketches
         </a>{" "}
       </figcaption>
-      {posts.length > 1 && (
-        <button
-          type="button"
-          onClick={() => pickAnother()}
-          className="mt-4 rounded-full! bg-pink-200! hover:bg-pink-300! text-gray-800 font-semibold! px-5! py-2! shadow transition-colors"
-        >
-          🎲 Show me another sketch
-        </button>
-      )}
     </figure>
   );
 }
