@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import SocialLinks from './SocialLinks'
+import RandomSketch from './RandomSketch'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -12,6 +13,8 @@ function App() {
       <h2>Thanks for stopping by! <span className="heart">❤️</span></h2>
 
       <SocialLinks />
+
+      <RandomSketch />
 
       {/* <div className="flex gap-6 justify-center mt-6">
       <a href="/blog" className="text-blue-500 hover:underline">Personal Blog</a>
