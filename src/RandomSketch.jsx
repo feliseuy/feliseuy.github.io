@@ -29,16 +29,8 @@ function imageFor(post) {
 }
 
 export default function RandomSketch() {
-  const [posts, setPosts] = useState([]);
   const [post, setPost] = useState(null);
   const [failed, setFailed] = useState(false);
-
-  // Pick a random post, never the one already showing (when there's a choice).
-  function pickAnother(list = posts, current = post) {
-    const others = list.length > 1 ? list.filter((p) => p !== current) : list;
-    if (others.length === 0) return;
-    setPost(others[Math.floor(Math.random() * others.length)]);
-  }
 
   useEffect(() => {
     if (!FEED_URL) return;
@@ -53,7 +45,6 @@ export default function RandomSketch() {
         const usable = getPosts(data).filter(imageFor);
         if (cancelled) return;
         if (usable.length === 0) return setFailed(true);
-        setPosts(usable);
         setPost(usable[Math.floor(Math.random() * usable.length)]);
       })
       .catch(() => !cancelled && setFailed(true));
@@ -71,15 +62,6 @@ export default function RandomSketch() {
   return (
     <figure className="mt-10 mx-auto max-w-xs sm:max-w-sm">
       <h2 className="mb-4">A random sketch ✏️</h2>
-      {posts.length > 1 && (
-        <button
-          type="button"
-          onClick={() => pickAnother()}
-          className="mb-4 rounded-full! bg-pink-200! hover:bg-pink-300! text-gray-800 font-semibold! px-5! py-2! shadow transition-colors"
-        >
-          🎲 Show me another sketch
-        </button>
-      )}
       <a
         href={post.permalink || PROFILE_URL}
         target="_blank"
@@ -103,7 +85,7 @@ export default function RandomSketch() {
           className="text-pink-400 hover:underline"
         >
           @felisasketches
-        </a>{" "}
+        </a>
       </figcaption>
     </figure>
   );
